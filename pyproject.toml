@@ -12,6 +12,9 @@ license = {text = "MIT"}
 authors = [{name = "ken imoto"}]
 dependencies = ["pyyaml>=6"]
 
+[project.urls]
+Repository = "https://github.com/kenimo49/local-step-router"
+
 [project.optional-dependencies]
 test = ["pytest>=7"]
 
