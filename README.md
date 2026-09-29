@@ -1,7 +1,7 @@
 # local-step-router
 
 エージェントの作業を1ステップずつ、手元のローカルLLMとクラウドのフロンティアモデルに振り分けるための部品です。
-書籍『ローカルLLMで足りる仕事、Claude Codeに任せる仕事』(ken imoto、2026) の付属コードです。
+書籍『[ローカルLLMで足りる仕事、Claude Codeに任せる仕事](https://www.amazon.co.jp/dp/B0HLGHJ95X)』(ken imoto、2026、Kindle) の付属コードです。
 
 Route agent steps between a local LLM and a frontier model. Companion code for the book (Japanese). English summary below.
 
