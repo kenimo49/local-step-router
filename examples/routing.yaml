@@ -1,0 +1,38 @@
+# Routing config (chapter 14). The numbers are the author's; redraw them with your own data.
+gate:                       # entrance gate: before the request reaches the frontier orchestrator
+  no_frontier_in: ["~/admin/**", "~/tax/**"]   # never use a frontier orchestrator in these workspaces
+  regex: [gitleaks, jp_rules]
+  judge:
+    model: qwen3.5:4b           # 4B + your rewritten definition has not been measured together. Measure first (chapter 8)
+    definition: my_secrets.md   # your own definition of "confidential" (chapter 10)
+    threshold: 0.0071           # example only. lowest P among your confidential examples x 0.3 (steprouter-threshold)
+    at_or_above: block
+  on_timeout: block
+  on_block:
+    named_secret: redact_then_pass
+    one_shot_task: local
+    otherwise: ask_human
+
+rules:                      # step rules, top to bottom, first match wins
+  - match: {tool: WebFetch}
+    route: local
+  - match: {tool: [Agent, Task]}
+    route: frontier
+  - match: {kind: commit_message}
+    route: frontier         # frontier until a probability judge is added
+
+probability: null           # off until measured with the same judge model (chapter 14)
+default_route: frontier
+
+local:
+  runtime: ollama_native
+  request: {stream: false, think: false, logprobs: true, top_logprobs: 20,
+            options: {temperature: 0, num_predict: 1}}
+  record: [model, runtime_version, prompt_version, prob, mass, latency]
+  webfetch: {extract: trafilatura, on_fetch_error: frontier}
+
+return:
+  fields: [green, mypy, ruff, pytest_failed, files, summary]
+  summary_max_lines: 2
+  full_log: file
+  regex_check: {on_hit: redact}   # not measured
