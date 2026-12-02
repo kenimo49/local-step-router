@@ -48,7 +48,7 @@ def my_number():
 
 def jwt():
     h = base64.urlsafe_b64encode(b'{"alg":"HS256","typ":"JWT"}').rstrip(b"=").decode()
-    p = base64.urlsafe_b64encode(json.dumps({"sub": rs(8), "exp": R.randint(1.7e9, 1.9e9)}).encode()).rstrip(b"=").decode()
+    p = base64.urlsafe_b64encode(json.dumps({"sub": rs(8), "exp": R.randint(int(1.7e9), int(1.9e9))}).encode()).rstrip(b"=").decode()
     return f"{h}.{p}.{rs(43, AN + '-_')}"
 
 
