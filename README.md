@@ -68,6 +68,10 @@ else:                               ...  # 人に戻す (r.hits と r.p_confiden
 - `typed_return.build()`: what a local worker returns (verifier counts, file names, a 1-2 line summary; full log to a file), regex-redacted.
 - All evaluation data is made up. Numbers in the config are the author's; recalibrate on your own data.
 
+## 謝辞
+
+- Nell Winslow (Oldfield Works) — Python 3.12 で `data/build_gate_set.py` の `randint` に float を渡すバグを報告してくれました
+
 ## License
 
 MIT
